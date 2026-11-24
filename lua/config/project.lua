@@ -141,8 +141,9 @@ local function format_now()
         return vim.fn.shellescape(file)
     end)
     execute("Format", cmd, root, {
+        start = "Formatting",
         on_ok = function()
-            vim.cmd("checktime")
+            vim.cmd("silent! checktime")
         end,
     })
 end
