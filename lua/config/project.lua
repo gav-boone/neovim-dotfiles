@@ -97,7 +97,10 @@ end
 local function execute(label, cmd, root, opts)
     opts = opts or {}
     if opts.start then
-        notify(opts.start .. ": " .. cmd)
+        -- Deferred so it isn't swallowed when called from a `:silent w` autocmd.
+        vim.schedule(function()
+            notify(opts.start .. ": " .. cmd)
+        end)
     end
     run(cmd, root, function(code, lines, secs)
         if code ~= 0 or opts.always_qf then

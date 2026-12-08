@@ -173,7 +173,7 @@ map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down (centered)" })
 map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up (centered)" })
 
 -- Quick save
-map("n", "<leader>w", "<cmd>w<CR>", { desc = "Save file" })
+map("n", "<leader>w", "<cmd>silent w<CR>", { desc = "Save file" })
 
 -- Clear search highlighting
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear highlights" })
@@ -206,6 +206,9 @@ end
 -- :Build / :Format, <leader>b, <leader>f and format-on-save.
 -- Commands come from a per-project .nvimproject file (see lua/config/project.lua).
 require("config.project").setup()
+
+-- Vertical ruler after column N (default 80). See lua/config/ruler.lua.
+require("config.ruler").setup()
 
 -- ============================================
 -- DIAGNOSTICS DISPLAY

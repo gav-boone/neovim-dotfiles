@@ -145,6 +145,7 @@ conflict — nvim-cmp bindings are insert-mode only.
 | `:Zen` | Toggle in-editor diagnostics (virtual text, signs, underlines, floats). Off by default; also `<leader>z`. |
 | `:Build` | Run the `[build]` command from the project's `.nvimproject`. Output goes to the quickfix list (`:copen`). |
 | `:Format` | Run the `[format]` command from `.nvimproject` (saves the buffer first if modified). |
+| `:Ruler [N\|on\|off\|toggle]` | Vertical line after column N (default 80, set `width` in `lua/config/ruler.lua`). No argument prints the state. |
 | `:Theme [name]` | Switch color theme profile. Tab-completes `default`, `work`, `home`, `present`. No argument prints the current profile. |
 
 ## Project Commands (`.nvimproject`)
